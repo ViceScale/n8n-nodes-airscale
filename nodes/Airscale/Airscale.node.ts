@@ -5,6 +5,10 @@ import type {
 	INodeType,
 	INodeTypeDescription,
 } from 'n8n-workflow';
+import {
+	executeProfessionalEmail,
+	professionalEmailProperties,
+} from '../AirscaleEmail/professionalEmail';
 import { airscaleRequest } from './transport';
 import { buildLookupBody, LOOKUPS, normalizeResponse } from './lookups';
 import { lookupProperties } from './lookupProperties';
@@ -36,6 +40,7 @@ export class Airscale implements INodeType {
 					{ name: 'Company', value: 'company' },
 					{ name: 'Email', value: 'email' },
 					{ name: 'Person', value: 'person' },
+					{ name: 'Professional Email', value: 'professionalEmail' },
 					{ name: 'Row', value: 'row' },
 					{ name: 'Table', value: 'table' },
 					{ name: 'Workspace', value: 'workspace' },
@@ -43,12 +48,19 @@ export class Airscale implements INodeType {
 			},
 			...lookupProperties,
 			...tableProperties,
+			...professionalEmailProperties,
 		],
 	};
 	methods = tableMethods;
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 		const inputs = this.getInputData();
+		if (!inputs.length) return [[]];
+		if (this.getNodeParameter('resource', 0) === 'professionalEmail') {
+			if (this.getNodeParameter('operation', 0) !== 'submit')
+				throw new NodeOperationError(this.getNode(), 'Unsupported professional email operation');
+			return executeProfessionalEmail.call(this);
+		}
 		const results: INodeExecutionData[] = [];
 		for (let itemIndex = 0; itemIndex < inputs.length; itemIndex++) {
 			let operation = '';

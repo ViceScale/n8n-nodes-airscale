@@ -15,7 +15,7 @@
     {
       "id": "submit-email",
       "name": "Submit Email",
-      "type": "n8n-nodes-airscale.airscaleEmail",
+      "type": "n8n-nodes-airscale.airscale",
       "typeVersion": 1,
       "position": [
         480,
@@ -29,7 +29,8 @@
         "lastName": "Contact",
         "domain": "example.com",
         "customId": "sample-contact-001",
-        "correlation": "{\"source\":\"Synthetic n8n fixture\"}"
+        "correlation": "{\"source\":\"Synthetic n8n fixture\"}",
+        "resource": "professionalEmail"
       },
       "credentials": {
         "airscaleApi": {

@@ -110,3 +110,43 @@ test('idempotency is stable per execution run but distinct for loop iterations',
 	assert.equal(keys[0], keys[1]);
 	assert.notEqual(keys[0], keys[2]);
 });
+
+test('verified package registers one action node and retains the email results trigger', () => {
+	const pkg = require('../package.json');
+	const nodes = pkg.n8n.nodes.map((path) => {
+		const exports = require('../' + path);
+		return new (Object.values(exports)[0])();
+	});
+	assert.equal(nodes.filter((n) => n.description.group.includes('transform')).length, 1);
+	assert.ok(nodes.some((n) => n.description.name === 'airscaleEmailResults'));
+	assert.ok(
+		new Airscale().description.properties
+			.find((p) => p.name === 'resource')
+			.options.some((o) => o.value === 'professionalEmail'),
+	);
+});
+
+test('professional email controls are scoped to their resource and keep name-vs-profile visibility', () => {
+	const props = new Airscale().description.properties;
+	const emailProps = props.filter((p) =>
+		p.displayOptions?.show?.resource?.includes('professionalEmail'),
+	);
+	assert.equal(emailProps.filter((p) => p.name === 'operation').length, 1);
+	assert.ok(emailProps.some((p) => p.name === 'callbackUrl' && p.required));
+	assert.deepEqual(emailProps.find((p) => p.name === 'profileUrl').displayOptions.show.identifyBy, [
+		'linkedin',
+	]);
+	assert.deepEqual(emailProps.find((p) => p.name === 'firstName').displayOptions.show.identifyBy, [
+		'name',
+	]);
+	const example = require('../examples/professional-email-submit.json');
+	assert.ok(
+		example.nodes.some(
+			(n) =>
+				n.type === 'n8n-nodes-airscale.airscale' &&
+				n.parameters.resource === 'professionalEmail' &&
+				n.parameters.operation === 'submit',
+		),
+	);
+	assert.ok(!example.nodes.some((n) => n.type === 'n8n-nodes-airscale.airscaleEmail'));
+});

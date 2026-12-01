@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - 2026-12-01
+
+- Consolidate professional email submission into the Airscale action node under Professional Email / Submit Lookup, as required by n8n verification. Keep the Airscale Email Results trigger unchanged.
+- Migration: before upgrading, export workflows using `n8n-nodes-airscale.airscaleEmail`. Change that node type to `n8n-nodes-airscale.airscale`, set resource to `professionalEmail` and operation to `submit`, and retain its ID, name, connections, credentials and other parameters. Import and verify before activation. Existing Airscale and Email Results nodes are unchanged.
+- Preserve full-input validation, callback authentication, item pairing and paid-request retry protection.
+
 ## 0.2.0 — 2026-11-27
 
 - Email nodes now share one encrypted Airscale API credential with an optional Callback Secret. Users upgrading from 0.1.1 must copy their existing secret into this credential and select it in both email nodes. The legacy credential remains available for migration.

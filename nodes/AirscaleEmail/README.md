@@ -4,7 +4,7 @@ Professional email lookup is asynchronous. Two nodes handle the two stages:
 
 1. Create a results workflow starting with **Airscale Email Results**. Select an **Airscale API** credential containing your workspace API key and a **Callback Secret** of 32–512 characters without spaces. Connect the trigger to your destination, such as a CRM or table update.
 2. Activate that workflow. Copy the trigger's **Production URL**.
-3. In the submission workflow, add **Airscale Email**, select the same Airscale API credential, and paste the Production URL into **Results Webhook URL**. Map the person's LinkedIn profile or name and company.
+3. In the submission workflow, add **Airscale**, choose **Professional Email → Submit Lookup**, select the same Airscale API credential, and paste the Production URL into **Results Webhook URL**. Map the person's LinkedIn profile or name and company.
 4. Run the submission workflow. Each item outputs `status: "accepted"` and its `request_id`. Each completed callback starts a separate results execution containing the email outcome. Connect nodes that need the email to **Airscale Email Results**, not to the submission action.
 
 Activation validates the callback secret and records local readiness. Deactivation clears that marker; n8n removes its endpoint. Airscale accepts the callback URL per lookup and has no remote subscription to register or delete. Activation and deactivation do not make paid API calls.

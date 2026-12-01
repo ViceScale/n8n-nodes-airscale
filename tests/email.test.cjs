@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { AirscaleEmail } = require('../dist/nodes/AirscaleEmail/AirscaleEmail.node');
+const { Airscale: AirscaleEmail } = require('../dist/nodes/Airscale/Airscale.node');
 const { AirscaleEmailResults } = require('../dist/nodes/AirscaleEmail/AirscaleEmailResults.node');
 const { AirscaleCallbackApi } = require('../dist/credentials/AirscaleCallbackApi.credentials');
 const { AirscaleApi } = require('../dist/credentials/AirscaleApi.credentials');
@@ -19,6 +19,8 @@ function harness(
 		parameters: {},
 	};
 	const defaults = {
+		resource: 'professionalEmail',
+		operation: 'submit',
 		identifyBy: 'linkedin',
 		profileUrl: 'https://www.linkedin.com/in/example-person',
 		callbackUrl: 'https://n8n.example.org/webhook/unique-id/email-results',

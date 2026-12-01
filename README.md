@@ -11,7 +11,7 @@ For a published release, open **Settings → Community nodes → Install** in se
 ## Nodes and operations
 
 - **Airscale:** find mobile phone, personal email, person profile URL, person profile, company profile, company profile URL, profile from email, profile from phone, verify email, website technologies, credit balance; list/get/create tables and list/create/update rows.
-- **Airscale Email:** submit professional email lookups. Outputs `accepted`, not a finished email result.
+- **Airscale → Professional Email → Submit Lookup:** submit professional email lookups. Outputs `accepted`, not a finished email result.
 - **Airscale Email Results:** receive completed professional email callbacks and map `status`, `email`, `request_id`, `custom_id`, and optional explicit `correlation` into downstream nodes.
 
 ## Connections
@@ -73,3 +73,7 @@ Version 0.2.0 consolidates email authentication. Copy your existing callback sec
 [Airscale documentation](https://docs.airscale.io) · [Contact Airscale](https://airscale.io/contact) · [Report an integration issue](https://github.com/ViceScale/n8n-nodes-airscale/issues)
 
 MIT license. This package integrates Airscale; it is not an n8n approval or endorsement.
+
+## Upgrading from 0.2.x
+
+Version 0.3.0 has one action node, as required for n8n verification. Before upgrading, export workflows using the old Airscale Email action. In each exported workflow, replace only the node type `n8n-nodes-airscale.airscaleEmail` with `n8n-nodes-airscale.airscale` and set `parameters.resource` to `professionalEmail` and `parameters.operation` to `submit`. Preserve the node ID, name, connections, credentials, expressions and all other parameters. Import and verify before activation. The Airscale Email Results trigger and existing Airscale actions are unchanged.
